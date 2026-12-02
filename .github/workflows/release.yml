@@ -300,7 +300,7 @@ jobs:
           else
             TAG="v$VER"
           fi
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --draft --title "Jarvis $TAG" --generate-notes || true
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Jarvis $TAG" --generate-notes || true
           shopt -s nullglob
           B=src-tauri/target/${{ matrix.target }}/release/bundle
           case "${{ matrix.target }}" in
@@ -331,6 +331,7 @@ jobs:
 
   manifest:
     needs: build
+    if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
